@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#1f2937"/>
+    </marker>
+    <style>
+      text { font-family: Arial, sans-serif; fill: #111827; }
+      .box { fill: #eff6ff; stroke: #2563eb; stroke-width: 3; }
+      .decision { fill: #fff7ed; stroke: #ea580c; stroke-width: 3; }
+      .result { fill: #ecfdf5; stroke: #059669; stroke-width: 3; }
+      .bad { fill: #fef2f2; stroke: #dc2626; stroke-width: 3; }
+      .title { font-size: 28px; font-weight: bold; }
+      .normal { font-size: 20px; }
+      .small { font-size: 16px; }
+      .arrow { fill: none; stroke: #1f2937; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1120" height="760" fill="white"/>
+  <text x="560" y="48" text-anchor="middle" class="title">Schemat blokowy algorytmu Bellmana-Forda</text>
+
+  <rect class="box" x="410" y="80" width="300" height="60" rx="12"/>
+  <text x="560" y="118" text-anchor="middle" class="normal">Start i odczyt grafu</text>
+  <path class="arrow" d="M560,140 L560,170"/>
+
+  <rect class="box" x="410" y="170" width="300" height="70" rx="12"/>
+  <text x="560" y="198" text-anchor="middle" class="normal">d[s]=0</text>
+  <text x="560" y="224" text-anchor="middle" class="small">pozostale: d[v]=INF; parent[v]=-1</text>
+  <path class="arrow" d="M560,240 L560,270"/>
+
+  <polygon class="decision" points="560,270 710,335 560,400 410,335"/>
+  <text x="560" y="328" text-anchor="middle" class="normal">i=1,2,...,n-1</text>
+  <text x="560" y="354" text-anchor="middle" class="small">czy przeszukac wszystkie krawedzie?</text>
+  <path class="arrow" d="M710,335 L820,335"/>
+  <text x="755" y="325" class="small">tak</text>
+
+  <rect class="box" x="820" y="300" width="230" height="70" rx="12"/>
+  <text x="935" y="328" text-anchor="middle" class="normal">Przegladaj krawedzie</text>
+  <text x="935" y="354" text-anchor="middle" class="small">(u,v,w)</text>
+  <path class="arrow" d="M935,300 L935,250"/>
+
+  <polygon class="decision" points="935,250 1035,250 1035,185 835,185 835,250"/>
+  <text x="935" y="215" text-anchor="middle" class="normal">d[u] + w &lt; d[v]?</text>
+  <path class="arrow" d="M835,217 L730,217"/>
+  <text x="775" y="205" class="small">tak</text>
+
+  <rect class="box" x="430" y="183" width="300" height="70" rx="12"/>
+  <text x="580" y="210" text-anchor="middle" class="normal">d[v]=d[u]+w</text>
+  <text x="580" y="236" text-anchor="middle" class="small">parent[v]=u; changed=true</text>
+  <path class="arrow" d="M580,183 L580,140"/>
+
+  <path class="arrow" d="M410,335 L260,335"/>
+  <text x="325" y="325" class="small">nie</text>
+  <rect class="box" x="30" y="300" width="230" height="70" rx="12"/>
+  <text x="145" y="328" text-anchor="middle" class="normal">Koniec n-1 iteracji</text>
+  <text x="145" y="354" text-anchor="middle" class="small">Dodatkowe przejscie</text>
+  <path class="arrow" d="M145,370 L145,430"/>
+
+  <polygon class="decision" points="145,430 280,495 145,560 10,495"/>
+  <text x="145" y="488" text-anchor="middle" class="normal">Mozna wykonac</text>
+  <text x="145" y="514" text-anchor="middle" class="normal">kolejna relaksacje?</text>
+
+  <path class="arrow" d="M280,495 L410,495"/>
+  <text x="322" y="484" class="small">tak</text>
+  <rect class="bad" x="410" y="465" width="270" height="60" rx="12"/>
+  <text x="545" y="503" text-anchor="middle" class="normal">NEGATIVE_CYCLE</text>
+
+  <path class="arrow" d="M145,560 L145,620"/>
+  <text x="155" y="591" class="small">nie</text>
+  <rect class="result" x="30" y="620" width="230" height="60" rx="12"/>
+  <text x="145" y="658" text-anchor="middle" class="normal">Zwróc dystanse i parent[]</text>
+
+  <text x="650" y="655" class="small">Wczesne zakonczenie:</text>
+  <text x="650" y="680" class="small">if changed == false: przejdz do testu cyklu</text>
+</svg>
